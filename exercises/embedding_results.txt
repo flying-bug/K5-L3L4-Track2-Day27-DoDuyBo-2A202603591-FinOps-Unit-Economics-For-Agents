@@ -1,0 +1,27 @@
+
+== trigram (offline)
+near-miss : min 0.826 | trung bình 0.898 | max 0.930
+paraphrase: min 0.509 | trung bình 0.747 | max 0.924
+ngưỡng 0.80: 3 hit đúng, 8 false hit (73%) | có guard: 3 đúng, 0 false
+ngưỡng 0.85: 1 hit đúng, 7 false hit (88%) | có guard: 1 đúng, 0 false
+ngưỡng 0.90: 1 hit đúng, 6 false hit (86%) | có guard: 1 đúng, 0 false
+ngưỡng 0.95: 0 hit đúng, 0 false hit (0%) | có guard: 0 đúng, 0 false
+ngưỡng 0.98: 0 hit đúng, 0 false hit (0%) | có guard: 0 đúng, 0 false
+
+== embeddinggemma
+near-miss : min 0.834 | trung bình 0.881 | max 0.926
+paraphrase: min 0.780 | trung bình 0.866 | max 0.993
+ngưỡng 0.80: 6 hit đúng, 8 false hit (57%) | có guard: 6 đúng, 0 false
+ngưỡng 0.85: 4 hit đúng, 7 false hit (64%) | có guard: 4 đúng, 0 false
+ngưỡng 0.90: 3 hit đúng, 3 false hit (50%) | có guard: 3 đúng, 0 false
+ngưỡng 0.95: 1 hit đúng, 0 false hit (0%) | có guard: 1 đúng, 0 false
+ngưỡng 0.98: 1 hit đúng, 0 false hit (0%) | có guard: 1 đúng, 0 false
+
+== gemini-embedding-001
+near-miss : min 0.860 | trung bình 0.908 | max 0.950
+paraphrase: min 0.930 | trung bình 0.963 | max 0.996
+ngưỡng 0.80: 8 hit đúng, 8 false hit (50%) | có guard: 8 đúng, 0 false
+ngưỡng 0.85: 8 hit đúng, 8 false hit (50%) | có guard: 8 đúng, 0 false
+ngưỡng 0.90: 8 hit đúng, 5 false hit (38%) | có guard: 8 đúng, 0 false
+ngưỡng 0.95: 5 hit đúng, 0 false hit (0%) | có guard: 5 đúng, 0 false
+ngưỡng 0.98: 1 hit đúng, 0 false hit (0%) | có guard: 1 đúng, 0 false

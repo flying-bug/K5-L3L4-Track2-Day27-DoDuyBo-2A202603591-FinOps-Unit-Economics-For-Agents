@@ -1,0 +1,28 @@
+
+prefix ổn định trước
+ đơn | token từ cache | token phải tính | TTFT (ms)
+  A1 |              0 |            2445 |       354
+  B2 |           2431 |              15 |        38
+  C3 |           2431 |              15 |        29
+  A1 |           2431 |              16 |        35
+  B2 |           2431 |              13 |        33
+  D4 |           2431 |              14 |        35
+  E5 |           2431 |              15 |        33
+  F6 |           2431 |              15 |        35
+  G7 |           2431 |              16 |        32
+  H8 |           2431 |              13 |        34
+Token hit rate 89.5% | TTFT trung vị 34 ms
+
+order ID lên đầu
+ đơn | token từ cache | token phải tính | TTFT (ms)
+  A1 |              0 |            2445 |       340
+  B2 |              4 |            2442 |       446
+  C3 |              4 |            2442 |       481
+  A1 |           2434 |              13 |       184
+  B2 |           2436 |               8 |       212
+  D4 |              4 |            2441 |       396
+  E5 |              4 |            2442 |       401
+  F6 |              4 |            2442 |       417
+  G7 |              4 |            2443 |       435
+  H8 |              4 |            2440 |       455
+Token hit rate 20.0% | TTFT trung vị 409 ms

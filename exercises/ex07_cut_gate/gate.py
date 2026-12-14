@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # để import 
 
 import argparse
 import json
-import math  # noqa: F401  (dùng khi bạn điền TODO)
+import math
 import sys
 
 from common.paths import data_path
@@ -40,8 +40,10 @@ def percentile(values, p):
 
     values rỗng hoặc p ngoài khoảng (0, 100] -> raise ValueError.
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: percentile")
+    if not values or not 0 < p <= 100:
+        raise ValueError("values không được rỗng và p phải nằm trong (0, 100]")
+    # Nhân trước rồi mới chia: 7 / 100 * 100 = 7.000000000000001 sẽ bị ceil lên 8.
+    return sorted(values)[math.ceil(p * len(values) / 100) - 1]
 
 
 def validate_cut(baseline, candidate, slo):
@@ -55,8 +57,17 @@ def validate_cut(baseline, candidate, slo):
 
     passed = True khi reasons rỗng.
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: validate_cut")
+    # round: 0.92 - 0.90 = 0.020000000000000018, không được tính là vượt mức cho phép 0.02.
+    eval_drop = round(baseline["eval_score"] - candidate["eval_score"], 9)
+    checks = [
+        ("eval_below_min", candidate["eval_score"] < slo["min_eval_score"]),
+        ("eval_regression", eval_drop > slo["max_eval_drop"]),
+        ("latency_p95", percentile(candidate["latency_ms"], 95) > slo["p95_latency_ms"]),
+        ("ttft_p95", percentile(candidate["ttft_ms"], 95) > slo["p95_ttft_ms"]),
+        ("no_savings", candidate["cost_per_resolved"] >= baseline["cost_per_resolved"]),
+    ]
+    reasons = [code for code, failed in checks if failed]
+    return not reasons, reasons
 
 
 def main(argv=None) -> int:

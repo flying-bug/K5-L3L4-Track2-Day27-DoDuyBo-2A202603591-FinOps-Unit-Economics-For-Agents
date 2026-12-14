@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # để import common/
 
-from common.pricing import CACHE_READ_MULT, CACHE_WRITE_MULT, MTOK, PRICES  # noqa: F401
+from common.pricing import CACHE_READ_MULT, CACHE_WRITE_MULT, MTOK, PRICES
 
 SEGMENT_TOKENS = {"system": 3_000, "policy": 4_000, "tools": 1_000, "order": 20, "question": 180}
 
@@ -24,14 +24,17 @@ def expected_request_cost(model, prefix_tokens, suffix_tokens, output_tokens, hi
       tỉ lệ miss (1 - hit_rate) GHI prefix với CACHE_WRITE_MULT[ttl].
     - suffix luôn tính giá input thường; output tính giá output.
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: expected_request_cost")
+    price = PRICES[model]
+    prefix_mult = 1.0
+    if hit_rate is not None:
+        prefix_mult = hit_rate * CACHE_READ_MULT[model] + (1 - hit_rate) * CACHE_WRITE_MULT[ttl]
+    input_cost = (prefix_tokens * prefix_mult + suffix_tokens) * price["input"]
+    return (input_cost + output_tokens * price["output"]) / MTOK
 
 
 def monthly_cost(cost_per_request, requests_per_day, days=30):
     """Cost một tháng."""
-    # TODO 2
-    raise NotImplementedError("TODO 2: monthly_cost")
+    return cost_per_request * requests_per_day * days
 
 
 def break_even_hit_rate(model, ttl="5m"):
@@ -41,8 +44,8 @@ def break_even_hit_rate(model, ttl="5m"):
 
     Giải ra h theo write_mult (CACHE_WRITE_MULT[ttl]) và read_mult (CACHE_READ_MULT[model]).
     """
-    # TODO 3
-    raise NotImplementedError("TODO 3: break_even_hit_rate")
+    write_mult = CACHE_WRITE_MULT[ttl]
+    return (write_mult - 1) / (write_mult - CACHE_READ_MULT[model])
 
 
 def build_prompt(order_id: str, stable_first: bool = True):
@@ -60,8 +63,12 @@ def build_prompt(order_id: str, stable_first: bool = True):
 
 def shared_prefix_tokens(prev_segments, curr_segments):
     """Tổng tokens của các segment GIỐNG HỆT NHAU tính từ đầu prompt; dừng ở segment khác đầu tiên."""
-    # TODO 4
-    raise NotImplementedError("TODO 4: shared_prefix_tokens")
+    total = 0
+    for prev, curr in zip(prev_segments, curr_segments):
+        if prev != curr:
+            break
+        total += curr[2]
+    return total
 
 
 def simulate_hits(order_ids, stable_first=True):
@@ -69,8 +76,14 @@ def simulate_hits(order_ids, stable_first=True):
     khoá cache = tuple(segments[:breakpoint]). Khoá đã có -> hit, chưa có -> miss rồi thêm vào cache.
     Trả về (hits, misses).
     """
-    # TODO 5
-    raise NotImplementedError("TODO 5: simulate_hits")
+    cache = set()
+    hits = 0
+    for order_id in order_ids:
+        segments, breakpoint_ = build_prompt(order_id, stable_first)
+        key = tuple(segments[:breakpoint_])
+        hits += key in cache
+        cache.add(key)
+    return hits, len(order_ids) - hits
 
 
 if __name__ == "__main__":
